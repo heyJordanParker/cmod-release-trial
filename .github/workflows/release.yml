@@ -99,7 +99,9 @@ jobs:
       - name: Publish @cmodjs/core to npm
         if: needs.version.outputs.core != 'done'
         working-directory: core
-        run: npm view "@cmodjs/core@${{ needs.version.outputs.version }}" version > /dev/null 2>&1 || npm publish --dry-run
+        run: |
+          echo "The trial stops here, after the GitHub release, so a second push finishes the run"
+          exit 1
 
       - name: Publish @cmodjs/cli to npm
         if: needs.version.outputs.cli != 'done'

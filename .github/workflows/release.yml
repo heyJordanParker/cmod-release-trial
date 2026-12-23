@@ -99,12 +99,12 @@ jobs:
       - name: Publish @cmodjs/core to npm
         if: needs.version.outputs.core != 'done'
         working-directory: core
-        run: npm view "@cmodjs/core@${{ needs.version.outputs.version }}" version > /dev/null 2>&1 || npm publish --provenance
+        run: npm view "@cmodjs/core@${{ needs.version.outputs.version }}" version > /dev/null 2>&1 || npm publish --dry-run
 
       - name: Publish @cmodjs/cli to npm
         if: needs.version.outputs.cli != 'done'
         working-directory: cli
-        run: npm view "@cmodjs/cli@${{ needs.version.outputs.version }}" version > /dev/null 2>&1 || npm publish --provenance
+        run: npm view "@cmodjs/cli@${{ needs.version.outputs.version }}" version > /dev/null 2>&1 || npm publish --dry-run
 
       - name: List the version on main, where Claude Code reads which version is newest
         if: needs.version.outputs.listed != 'done'
